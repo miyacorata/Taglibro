@@ -56,7 +56,7 @@
 
 <footer class="footer has-background-inherit">
     <div class="has-text-centered">
-        <p>{{ config('app.name') }} - {{ $_SERVER['HTTP_HOST'] }}</p>
+        <p>{{ config('app.name') }} - {{ request()->getHost() }}</p>
         <nav class="breadcrumb has-bullet-separator has-text-weight-medium is-centered mt-2">
             <ul>
                 <li><a href="{{ url('/') }}" class="pl-3">トップページ</a></li>

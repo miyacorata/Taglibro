@@ -43,7 +43,7 @@ final class MarkdownConverterService
             'html_input' => 'escape',
             'arrow_unsafe_links' => false,
             'external_link' => [
-                'internal_hosts' => explode(':', $_SERVER['HTTP_HOST'])[0],
+                'internal_hosts' => parse_url((string) config('app.url'), PHP_URL_HOST) ?? '',
                 'open_in_new_window' => true,
                 'html_class' => 'external-link',
                 'nofollow' => '',
@@ -91,7 +91,7 @@ final class MarkdownConverterService
     {
         return Cache::rememberForever(
             $this->generateCacheKey('user.profile', $user->id, $user->updated_at->timestamp),
-            fn () => $this->performProfileConversion($user->biography)
+            fn () => $this->performProfileConversion($user->biography ?? '')
         );
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -39,11 +40,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Article whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Article withTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Article withoutTrashed()
+ * @method static \Database\Factories\ArticleFactory factory($count = null, $state = [])
  * @mixin \Eloquent
  */
 final class Article extends Model
 {
-    use SoftDeletes;
+    /** @use HasFactory<\Database\Factories\ArticleFactory> */
+    use HasFactory, SoftDeletes;
 
     public function getRouteKeyName()
     {

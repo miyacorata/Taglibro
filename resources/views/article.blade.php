@@ -155,7 +155,7 @@
                     </div>
                 </div>
                 <div>{!! nl2br($converted_profile_biography) !!}</div>
-                @if($article->user->sub === Auth::user()->getAuthIdentifier() && $article->id)
+                @if($article->user->sub === Auth::user()?->getAuthIdentifier() && $article->id)
                     <div class="mt-3">
                         <hr>
                         <a href="{{ route('article.edit', ['article' => $article->slug]) }}" class="button is-small">
