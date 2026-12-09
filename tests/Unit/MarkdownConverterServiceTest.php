@@ -80,7 +80,7 @@ final class MarkdownConverterServiceTest extends TestCase
     public function test_all_gfm_alert_types_are_supported(): void
     {
         foreach (['note', 'tip', 'important', 'warning', 'caution'] as $type) {
-            $html = $this->service->convertArticle('> [!'.strtoupper($type)."]\n> 本文");
+            $html = $this->service->convertArticle('> [!'.mb_strtoupper($type)."]\n> 本文");
 
             $this->assertStringContainsString("markdown-alert-{$type}", $html);
         }

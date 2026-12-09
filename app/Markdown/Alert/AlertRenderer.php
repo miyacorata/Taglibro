@@ -8,13 +8,14 @@ use League\CommonMark\Node\Node;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
 use League\CommonMark\Util\HtmlElement;
+use Stringable;
 
 /**
  * Alert ブロックを GitHub 互換のクラス名を持つ HTML として出力する
  */
 final class AlertRenderer implements NodeRendererInterface
 {
-    public function render(Node $node, ChildNodeRendererInterface $childRenderer): \Stringable
+    public function render(Node $node, ChildNodeRendererInterface $childRenderer): Stringable
     {
         Alert::assertInstanceOf($node);
 

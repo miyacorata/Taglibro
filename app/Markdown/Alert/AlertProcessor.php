@@ -68,7 +68,7 @@ final class AlertProcessor
             $paragraph->detach();
         }
 
-        $alert = new Alert(AlertType::from(strtolower($matches[1])));
+        $alert = new Alert(AlertType::from(mb_strtolower($matches[1])));
         $this->moveChildren($blockQuote, $alert);
         $blockQuote->replaceWith($alert);
     }
