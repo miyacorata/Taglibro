@@ -57,3 +57,28 @@ img.emoji {
 .image.is-16by9.thumbnail > img {
     object-fit: cover;
 }
+
+/* GFM Alerts (> [!NOTE] など) */
+#article-content .markdown-alert {
+    --alert-color: var(--bulma-info);
+    margin-bottom: var(--bulma-content-block-margin-bottom, 1.5em);
+    padding: 0.75em 1em;
+    border-left: 0.25em solid var(--alert-color);
+    background-color: color-mix(in srgb, var(--alert-color) 8%, transparent);
+}
+#article-content .markdown-alert > :last-child {
+    margin-bottom: 0;
+}
+#article-content .markdown-alert .markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    color: var(--alert-color);
+}
+#article-content .markdown-alert-note { --alert-color: var(--bulma-link); }
+#article-content .markdown-alert-tip { --alert-color: var(--bulma-success); }
+#article-content .markdown-alert-important { --alert-color: hsl(266deg, 50%, 65%); }
+#article-content .markdown-alert-warning { --alert-color: var(--bulma-warning); }
+#article-content .markdown-alert-caution { --alert-color: var(--bulma-danger); }

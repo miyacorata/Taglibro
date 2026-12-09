@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Markdown\Alert\AlertExtension;
 use App\Models\Article;
 use App\Models\User;
 use Cache;
@@ -123,6 +124,7 @@ final class MarkdownConverterService
         $env->addExtension(new ExternalLinkExtension());
         $env->addExtension(new FootnoteExtension());
         $env->addExtension(new EmbedExtension());
+        $env->addExtension(new AlertExtension());
         $env->addRenderer(
             CMEmbed::class,
             new HtmlDecorator(new EmbedRenderer(), 'div', ['class' => 'embed-content'])
