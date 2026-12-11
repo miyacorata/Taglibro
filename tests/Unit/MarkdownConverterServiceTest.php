@@ -66,6 +66,47 @@ final class MarkdownConverterServiceTest extends TestCase
         $this->assertStringContainsString('<table>', $html);
     }
 
+    public function test_gfm_alert_is_converted(): void
+    {
+        $html = $this->service->convertArticle("> [!NOTE]\n> これは**注記**です");
+
+        $this->assertStringContainsString('<div class="markdown-alert markdown-alert-note">', $html);
+        $this->assertStringContainsString('<p class="markdown-alert-title">', $html);
+        $this->assertStringContainsString('<p>これは<strong>注記</strong>です</p>', $html);
+        $this->assertStringNotContainsString('[!NOTE]', $html);
+        $this->assertStringNotContainsString('<blockquote>', $html);
+    }
+
+    public function test_all_gfm_alert_types_are_supported(): void
+    {
+        foreach (['note', 'tip', 'important', 'warning', 'caution'] as $type) {
+            $html = $this->service->convertArticle('> [!'.mb_strtoupper($type)."]\n> 本文");
+
+            $this->assertStringContainsString("markdown-alert-{$type}", $html);
+        }
+    }
+
+    public function test_gfm_alert_marker_is_case_insensitive_and_allows_multiple_blocks(): void
+    {
+        $html = $this->service->convertArticle("> [!warning]\n> 1行目\n>\n> - リスト");
+
+        $this->assertStringContainsString('markdown-alert-warning', $html);
+        $this->assertStringContainsString('<p>1行目</p>', $html);
+        $this->assertStringContainsString('<li>リスト</li>', $html);
+    }
+
+    public function test_normal_blockquote_is_kept(): void
+    {
+        $unknown = $this->service->convertArticle("> [!UNKNOWN]\n> 本文");
+        $inline = $this->service->convertArticle('> [!NOTE] 同じ行に本文');
+        $plain = $this->service->convertArticle('> ただの引用');
+
+        foreach ([$unknown, $inline, $plain] as $html) {
+            $this->assertStringContainsString('<blockquote>', $html);
+            $this->assertStringNotContainsString('markdown-alert', $html);
+        }
+    }
+
     public function test_article_conversion_is_cached_when_key_given(): void
     {
         $first = $this->service->convertArticle('最初の本文', 'test.key');
